@@ -1,10 +1,13 @@
 # FinOps Allocation Kit
 
 **Author:** Shannon Eldridge-Kuehn
-**Date:** October 25, 2026
-**Companion to:** [*Showback, Chargeback, and Allocation: The FinOps Ladder Nobody Gets to Skip*](https://www.shankuehn.io/post/showback-chargeback-and-allocation-the-finops-ladder-nobody-gets-to-skip) on [Cloudy Musings](https://shankuehn.io)
+**Date:** October 25, 2026 (updated December 29, 2026)
+**Companion to:** two posts on [Wrong Roads Worth Taking](https://wrongroadsworthtaking.com)
 
-This repo is the hands-on half of that post. The post makes the argument that allocation is the layer everything else in FinOps sits on, and that you should build an allocation coverage metric long before anyone sends a chargeback invoice. This kit gives you the pieces to actually do that against FOCUS-formatted billing data: flatten the tags, allocate direct and shared costs, track coverage over time, catch tag drift, and turn AI gateway telemetry into weights so token spend stops landing in the "nobody owns this" pile.
+- [*Showback, Chargeback, and Allocation: The FinOps Ladder Nobody Gets to Skip*](https://wrongroadsworthtaking.com/post/showback-chargeback-and-allocation-the-finops-ladder-nobody-gets-to-skip/)
+- [*Your AI Gateway Is the Biggest Untagged Resource You Own*](https://wrongroadsworthtaking.com/post/your-ai-gateway-is-the-biggest-untagged-resource-you-own/)
+
+This repo is the hands-on half of both posts. The first one makes the argument that allocation is the layer everything else in FinOps sits on, and that you should build an allocation coverage metric long before anyone sends a chargeback invoice. This kit gives you the pieces to actually do that against FOCUS-formatted billing data: flatten the tags, allocate direct and shared costs, track coverage over time, catch tag drift, and turn AI gateway telemetry into weights so token spend stops landing in the "nobody owns this" pile.
 
 Everything runs against a synthetic sample export out of the box, so you can kick the tires before pointing it at real billing data.
 
@@ -135,6 +138,8 @@ python examples/token_usage_to_weights.py examples/gateway_token_usage.csv \
 python scripts/coverage_trend.py examples/focus_export_sample.csv \
   --weights weights_with_ai.csv
 ```
+
+For the full walkthrough, including how to pull usage by team out of Azure, AWS, and Google Cloud, read [Your AI Gateway Is the Biggest Untagged Resource You Own](https://wrongroadsworthtaking.com/post/your-ai-gateway-is-the-biggest-untagged-resource-you-own/).
 
 September jumps from 83.0% to 94.1%. One weighting file did more than six months of tag cleanup, which is a pretty good argument for going after the big shared costs before chasing orphaned public IPs.
 
